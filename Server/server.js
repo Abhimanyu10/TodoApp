@@ -1,7 +1,7 @@
 var express = require('express');
 var bodyParser = require('body-parser');
 
-const { ObjectID } = require('mongodb');
+const { ObjectId } = require('mongodb');
 const { mongoose } = require('./db/mongoose');
 const { User } = require('./models/User')
 const { Todo } = require('./models/Todo')
@@ -35,7 +35,7 @@ app.get('/todos', (req, res) => {
 app.get('/todos/:id', (req, res) => {
     var id = req.params.id;
     //validate id using isValid
-    if (!ObjectID.isValid(id)) {
+    if (!ObjectId.isValid(id)) {
         res.status(404);
         res.send();
         return console.log("id not valid");
